@@ -26,7 +26,9 @@ ffbuild_dockerdl() {
 ffbuild_dockerbuild() {
     if (( $FFVER < 800 )); then
         cd ffnvcodec3
-    elif (( $FFVER <= 801 )); then
+    # StreamDock: 9.1 stays on the SDK 13.0 headers too. SDK 13.1 needs NVENC API 13.1 (driver
+    # 610+), and h264_nvenc fails outright on a 595-series driver that 13.0 encodes on.
+    elif (( $FFVER <= 901 )); then
         cd ffnvcodec2
     else
         cd ffnvcodec
