@@ -75,7 +75,6 @@ ffbuild_depends() {
     echo x264
     echo x265
     echo xavs2
-    echo xvid
     echo zimg
     echo zvbi
 }
