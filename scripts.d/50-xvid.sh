@@ -4,8 +4,9 @@ SCRIPT_REPO="https://svn.xvid.org/trunk/xvidcore"
 SCRIPT_REV="2204"
 
 ffbuild_enabled() {
-    [[ $VARIANT == lgpl* ]] && return -1
-    return 0
+    # StreamDock: off. svn.xvid.org answers 401 to anonymous checkouts (2026-12-11), so a cold
+    # download cache cannot fetch it, and nothing StreamDock runs uses libxvid.
+    return -1
 }
 
 ffbuild_dockerdl() {
